@@ -1,5 +1,5 @@
 == Rationale
-Pbuilder(http://pbuilder.alioth.debian.org/) allows users to compile Machinekit on a clean chroot environment that is not dependent on the packages that are installed on the host system. A key feature of pbuilder is it allows developers to determine the exact dependencies that Machinekit requires. Problems regarding different package versions should now be resolved as pbuilder always starts from a clean slate -- only a minimal set of packages are installed on the base chroot image.
+Pbuilder(http://pbuilder.alioth.debian.org/) allows users to compile Machinekit on a clean chroot environment that is not dependent on the packages that are installed on the host system. A key feature of pbuilder is that it allows developers to determine the exact dependencies that Machinekit requires. Problems regarding different package versions should now be resolved as pbuilder always starts from a clean slate -- only a minimal set of packages are installed on the base chroot image.
 
 Another key advantage of pbuilder is it allows compiling of Debian packages under Ubuntu and vice versa.
 
