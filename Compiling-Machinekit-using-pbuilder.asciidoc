@@ -1,0 +1,72 @@
+== Rationale
+Pbuilder(http://pbuilder.alioth.debian.org/) allows users to compile Machinekit on a clean chroot environment that is not dependent on the packages that are installed on the host system. A key feature of pbuilder is it allows developers to determine the exact dependencies that Machinekit requires. Problems regarding different package versions should now be resolved as pbuilder always starts from a clean slate -- only a minimal set of packages are installed on the base chroot image.
+
+Another key advantage of pbuilder is it allows compiling of Debian packages under Ubuntu and vice versa.
+
+== Installing pbuilder
+
+ # apt-get install puilder
+
+== Configuring pbuilder
+. Create base tarball
+
+ # pbuilder create --mirror http://http.debian.net/debian --distribution wheezy
+
+. Configure Machinekit sources
+
+ # pbuilder --execute --save-after-exec -- /bin/sh -c ' \
+ apt-key adv --keyserver hkp://keys.gnupg.net --recv-key 73571BB9; \
+ echo "deb http://deb.dovetail-automata.com wheezy main" > \
+ /etc/apt/sources.list.d/machinekit.list'
+
+. Add wheezy-backports
+
+ # pbuilder --execute --save-after-exec -- /bin/sh -c ' \
+ echo "deb http://http.debian.net/debian wheezy-backports main" >> \
+ /etc/apt/sources.list'
+
+. Update sources
+
+ # pbuilder update
+
+. Install support packages
+
+ # pbuilder --execute --save-after-exec -- /bin/sh -c ' \
+ apt-get install -y git devscripts fakeroot equivs'
+
+== Using pbuilder
+To use pbuilder in compiling Machinekit, a working directory is needed to be bind-mounted to the chroot environment. For this example, we are using +/mnt/src+ to store all the files.
+
+Make sure that the +/var/cache/pbuilder+ directory has enough space to hold all the files
+
+Note that the following steps have to be performed every time pbuilder is run.
+
+Pbuilder is invoked using the following commands:
+
+ # pbuilder --login --bindmounts /mnt/src
+
+Download Machinekit
+
+ # cd /mnt/src
+ # git clone git://github.com/machinekit/machinekit.git
+
+Configure
+
+ # cd machinekit
+ # ./debian/configure -p -r -x -d
+
+Download and install Machinekit dependencies
+
+ # mk-build-deps -i -r
+
+Build Debian packages
+
+ # debuild -i -us -uc -b
+
+== Maintaining pbuilder image
+To update the base package, run the following command:
+
+ # pbuilder update
+
+== Links
+(https://wiki.ubuntu.com/PbuilderHowto)
