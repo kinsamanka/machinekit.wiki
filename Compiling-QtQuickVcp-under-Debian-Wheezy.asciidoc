@@ -1,0 +1,37 @@
+== Add package sources
+. Add wheezy-backports
+
+ $ sudo sh -c ' \
+      echo "deb http://http.debian.net/debian wheezy-backports main" >> \
+      /etc/apt/sources.list'
+
+. Configure Machinekit sources
+
+ $ sudo sh -c ' \
+      echo "deb http://deb.dovetail-automata.com wheezy main" > \
+      /etc/apt/sources.list.d/machinekit.list; \
+      apt-get update; \
+      apt-get install dovetail-automata-keyring; \
+      apt-get update'
+
+== Install required packages
+ $ sudo apt-get install build-essential git dh-autoreconf libgl1-mesa-dev \
+      pkg-config python-protobuf libprotobuf-dev protobuf-compiler \
+      libnotify-bin libczmq-dev python-zmq libzmq4-dev \
+      qt5-default qtdeclarative5-dev
+
+== Download QtQuickVcp
+ $ git clone https://github.com/strahlex/QtQuickVcp
+
+== Compile
+ $ mkdir -p build/QtQuickVcp
+ $ cd build/QtQuickVcp
+ $ qmake ../../QtQuickVcp
+ $ make
+ $ make docs
+
+== Install
+*NOTE: There's no uninstall script. Make sure that you're running this on a testing environment.*
+
+ $ sudo make install
+ $ sudo make install_docs
