@@ -11,7 +11,7 @@
    echo "deb http://deb.dovetail-automata.com wheezy main" > \
    /etc/apt/sources.list.d/machinekit.list; \
    apt-get update; \
-   apt-get install dovetail-automata-keyring; \
+   apt-get install -y --force-yes dovetail-automata-keyring; \
    apt-get update'
 
 == Install required packages
@@ -21,7 +21,7 @@
    libzmq4-dev qt5-default qtdeclarative5-dev
 
 == Download QtQuickVcp
- $ git clone https://github.com/strahlex/QtQuickVcp
+ $ git clone git://github.com/strahlex/QtQuickVcp
 
 == Compile
  $ mkdir -p build/QtQuickVcp
