@@ -32,7 +32,7 @@ Another key advantage of pbuilder is it allows compiling of Debian packages unde
 . Install support packages
 
  # pbuilder --execute --save-after-exec -- /bin/sh -c ' \
- apt-get install -y git devscripts fakeroot equivs'
+ apt-get install -y git devscripts fakeroot equivs lsb-release'
 
 == Using pbuilder
 To use pbuilder in compiling Machinekit, a working directory is needed to be bind-mounted to the chroot environment. For this example, we are using +/mnt/src+ to store all the files.
